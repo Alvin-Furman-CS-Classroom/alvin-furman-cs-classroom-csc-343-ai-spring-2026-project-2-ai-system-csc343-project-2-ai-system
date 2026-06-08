@@ -1,18 +1,23 @@
-# [Your System Title]
+# Long Run: AI Marathon Training System for Beginners
 
 ## Overview
 
-Provide a concise system overview (200-300 words). Explain the unifying theme and how the modules combine into a coherent AI system.
+Novice runners often struggle with pacing, training volume, and progression without professional guidance. Many beginners either follow generic plans that ignore their fitness level, push too hard and risk injury, or lose motivation when they don't see improvement. Long Run addresses these challenges by providing personalized coaching that adapts to each runner's constraints, goals, and progress.
+
+The system validates workout safety based on user limitations and available terrain, generates training plans tailored to race goals and running environment, logs run performance through natural language input, adapts training loads based on results, and predicts race readiness timelines. This creates a complete coaching experience from a runner's first easy jog through race day preparation.
+
+Implementing a marathon training system requires multiple AI techniques because coaching involves diverse intelligent behaviors. Safety validation requires logical reasoning about injury risk, recovery needs, and terrain suitability. Plan generation requires searching through possible workout combinations across different surfaces. Run logging requires understanding informal user descriptions. Motivation management requires strategic decision-making about when to push and when to rest. Progression requires learning each runner's response patterns. Race prediction requires modeling trends from historical data.
+
+The system comprises six modules that share a central user profile and training history database. Early modules establish safety constraints and baseline plans, while later modules learn from accumulated training data to adapt and predict outcomes.
 
 ## Team
 
-- Member 1
-- Member 2
-- Member 3 (if applicable)
+- Member 1: Tanya Masvimbo
+- Member 2: Mengsrun Nit
 
 ## Proposal
 
-Link to the approved Project 1 proposal (or paste a short summary here).
+See the approved project proposal in PROPOSAL.md for complete system design details.
 
 ## Module Plan
 
@@ -20,8 +25,8 @@ Your system must include 5-6 modules. Fill in the table below as you plan each m
 
 | Module | Topic(s) | Inputs | Outputs | Depends On | Checkpoint |
 | ------ | -------- | ------ | ------- | ---------- | ---------- |
-| 1 |  |  |  |  |  |
-| 2 |  |  |  |  |  |
+| 1 | Propositional Logic (Knowledge Bases, Inference, Chaining) | Runner profile dict with injuries, symptoms, training load, recovery status, experience level, environment, available terrain, and proposed workout | Safety assessment dict with safe (bool), reason (str), alternative workout (dict or None), and recommendation (str) if no alternative exists | None | Checkpoint 1 (Feb 11) |
+| 2 | Search (A*, Heuristics, State-Space Search) | Config dict: goal, race_date, days_per_week, current_weekly_miles, experience, available_terrain; optional validate_fn and runner_profile for safety checks | Plan result dict with success (bool), plan (list of week dicts: week, total_miles, long_run, workouts), total_weeks, total_penalty, search_stats, rationale, errors | Module 1 (optional) | Checkpoint 1 (Feb 11) |
 | 3 |  |  |  |  |  |
 | 4 |  |  |  |  |  |
 | 5 |  |  |  |  |  |
@@ -41,19 +46,42 @@ your-repo/
 
 ## Setup
 
-List dependencies, setup steps, and any environment variables required to run the system.
+```bash
+pip install -r requirements.txt
+```
+
+No environment variables required. Module 1 and Module 2 use only the Python standard library plus pytest for tests.
 
 ## Running
 
-Provide commands or scripts for running modules and demos.
+**Module 1 (safety validator):**
+```python
+from src.module1_safety_validator import validate_workout
+profile = {"weekly_mileage": 20, "experience_level": "intermediate", "hydrated": True, "proper_footwear": True, "weather": "normal", "rest_days_this_week": 2, "days_trained_this_week": 3, "fully_recovered": True, "sleep_quality": "good", "available_terrain": ["road", "track"]}
+workout = {"type": "long run", "distance": 10, "terrain": "road"}
+result = validate_workout(profile, workout)  # {"safe": bool, "reason": str, "alternative": ...}
+```
 
 ## Testing
 
-**Unit Tests** (`unit_tests/`): Mirror the structure of `src/`. Each module should have corresponding unit tests.
+**Unit Tests** (`unit_tests/`): Mirror the structure of `src/`. Each module has corresponding unit tests.
 
-**Integration Tests** (`integration_tests/`): Create a new subfolder for each module beyond the first, demonstrating how modules work together.
+**Integration Tests** (`integration_tests/`): Subfolder per module beyond the first (e.g. `integration_tests/module2_integration/`), demonstrating how modules work together.
 
-Provide commands to run tests and describe any test data needed.
+**Run tests** (from repo root):
+
+```bash
+# Unit tests only
+PYTHONPATH=. pytest unit_tests/ -v
+
+# Integration tests only (Module 1 + Module 2 pipeline)
+PYTHONPATH=. pytest integration_tests/ -v
+
+# All tests (unit + integration)
+PYTHONPATH=. pytest unit_tests/ integration_tests/ -v
+```
+
+No external test data required; tests use in-memory configs and profiles.
 
 ## Checkpoint Log
 
@@ -80,4 +108,27 @@ Keep `AGENTS.md` updated with your module plan, constraints, and links to APIs/d
 
 ## References
 
-List libraries, APIs, datasets, and other references used by the system.
+**Libraries**
+
+- Python 3 (standard library only for Module 1: `dataclasses`, `typing`, `datetime`)
+- pytest 9.x (testing; see `requirements.txt`)
+
+**APIs / datasets**
+
+- None for Module 1.
+
+**References**
+
+Hospital for Special Surgery. "Injury Prevention for Marathon Runners." *HSS*, https://www.hss.edu/article_injury-prevention-marathon-runners.asp.
+
+Marathon Handbook. "The 12 Rules of Marathon Training." *Marathon Handbook*, https://marathonhandbook.com/the-12-rules-of-marathon-training/.
+
+Mayo Clinic Health System. "Speaking of Health." *Mayo Clinic Health System*, https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/.
+
+Physical Therapy & Sports Medicine Center. "Ready to Run: Key Strategies to Get Started Running Safely." *PTSMC*, https://www.ptsmc.com/ready-to-run-key-strategies-to-get-started-running-safely/.
+
+Running Lifestyle Media. "9 Guidelines on Writing a Running Training Plan." *Running Lifestyle*, https://running-lifestyle.com/9-guidelines-on-writing-a-running-training-plan/.
+
+Therapeutic Associates Physical Therapy. "10 Laws of Preventing Running Injuries." *Therapeutic Associates*, https://www.therapeuticassociates.com/10-laws-of-preventing-running-injuries/.
+
+VCU Health. "How Runners Can Prevent Injury." *VCU Health*, https://www.vcuhealth.org/news/how-runners-can-prevent-injury.
