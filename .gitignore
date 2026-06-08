@@ -13,3 +13,6 @@ build/
 *.log
 .idea/
 .vscode/
+*.egg-info/
+.pgpass
+.envrc
